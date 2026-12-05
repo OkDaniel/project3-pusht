@@ -1,7 +1,7 @@
-"""Read-only verification of the public repository. Never train or run an environment.
+"""Read-only verification of the repository or submission ZIP. Never train or run an environment.
 
-Adapted from the submission verifier: the packaged-file manifest and old project-page checks are
-replaced by checks of the GitHub Pages report and README links.
+The GitHub repository has the Pages report in docs/; the submission ZIP has SUBMISSION_MANIFEST.json
+instead. Each optional part is checked when it is present.
 """
 import argparse
 import base64
@@ -113,19 +113,42 @@ def main():
         with Image.open(ROOT / path) as image:
             image.verify()
 
-    for pdf in ('docs/action_chunking_report.pdf', 'output/pdf/action_chunking_report.pdf'):
-        assert digest(ROOT / pdf) == REPORT_SHA256, f'Report PDF changed: {pdf}'
-    assert (ROOT / 'docs/.nojekyll').is_file()
-    page = (ROOT / 'docs/index.html').read_text()
-    links = Links()
-    links.feed(page)
-    page_links = 0
-    for link in links.paths:
-        target = local_target(ROOT / 'docs', link)
-        if target:
-            assert target.is_file(), f'Missing page target: {link}'
-            page_links += 1
-    assert REPO in page and f'{REPO}/blob/main/notebooks/project3.ipynb' in page
+    assert digest(ROOT / 'output/pdf/action_chunking_report.pdf') == REPORT_SHA256
+    page_links = None
+    if (ROOT / 'docs').is_dir():
+        assert digest(ROOT / 'docs/action_chunking_report.pdf') == REPORT_SHA256
+        assert (ROOT / 'docs/.nojekyll').is_file()
+        for figure in (ROOT / 'docs/figures').glob('*.png'):
+            assert digest(figure) == digest(ROOT / 'artifacts/final_evaluation/figures' / figure.name)
+        for video in (ROOT / 'docs/rollouts').glob('*.mp4'):
+            policy, name = video.name.split('_', 1)
+            original = ROOT / 'artifacts/final_evaluation/recordings' / policy / name
+            assert digest(video) == digest(original), video.name
+        page = (ROOT / 'docs/index.html').read_text()
+        links = Links()
+        links.feed(page)
+        page_links = 0
+        for link in links.paths:
+            target = local_target(ROOT / 'docs', link)
+            if target:
+                assert target.is_file(), f'Missing page target: {link}'
+                page_links += 1
+        assert REPO in page and f'{REPO}/blob/main/notebooks/project3.ipynb' in page
+        for value in ('0.379454', '0.319211', '0.277301', '0.175553'):
+            assert value in page
+    manifest_files = None
+    if (ROOT / 'SUBMISSION_MANIFEST.json').is_file():
+        manifest = read('SUBMISSION_MANIFEST.json')
+        for path, expected in manifest.items():
+            assert digest(ROOT / path) == expected, f'Packaged file changed: {path}'
+        local = {'.venv', '__pycache__', '.pytest_cache', '.ruff_cache', 'data'}
+        packaged = {p.relative_to(ROOT).as_posix() for p in ROOT.rglob('*') if p.is_file()
+                    and not set(p.relative_to(ROOT).parts) & local
+                    and not any(x.endswith('.egg-info') for x in p.parts)}
+        assert packaged - set(manifest) == {'SUBMISSION_MANIFEST.json'}, packaged - set(manifest)
+        disallowed = {'.venv', '.git', '__pycache__', '.uv-cache', 'Assignment_Materials', 'data'}
+        assert all(not set(Path(p).parts) & disallowed for p in manifest)
+        manifest_files = len(manifest)
     readme = (ROOT / 'README.md').read_text()
     readme_links = 0
     for link in re.findall(r'\]\(([^)\s]+)\)', readme):
@@ -142,6 +165,7 @@ def main():
                       'eight_embedded_figures_match_saved_files': True,
                       'report_pdf_matches_submission': True,
                       'pages_local_links_verified': page_links,
+                      'manifest_files_verified': manifest_files,
                       'readme_local_links_verified': readme_links,
                       'training_updates_run': 0, 'simulator_episodes_run': 0}, indent=2))
 

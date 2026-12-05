@@ -3,61 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project 3: Action Chunking</title>
-<meta name="description" content="Project 3 academic report by Daniel Jimenez: action chunking in PushT with MSE regression and conditional flow matching.">
-<style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #fff;
-    color: #1a1a1a;
-    font: 17px/1.55 Georgia, "Times New Roman", serif;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 40px 16px 48px; }
-  .label {
-    margin: 0;
-    font: 600 13px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #666;
-  }
-  h1 { margin: 8px 0 6px; font-size: clamp(26px, 4.5vw, 36px); line-height: 1.2; font-weight: normal; }
-  .author { margin: 0 0 20px; color: #444; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 14px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }
-  nav a { font: 15px/1.4 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  a { color: #1a4f8b; }
-  a:hover { color: #0d2f57; }
-  .viewer { margin-top: 24px; border: 1px solid #ccc; }
-  .viewer object { display: block; width: 100%; height: 82vh; min-height: 520px; }
-  .fallback { padding: 32px 16px; text-align: center; }
-  footer { margin-top: 20px; font-size: 14px; color: #666; }
-  @media (max-width: 600px) {
-    main { padding-top: 28px; }
-    .viewer object { height: 70vh; min-height: 420px; }
-  }
-</style>
+<title>Action Chunking with MSE Regression and Conditional Flow Matching · Project 3</title>
+<meta name="description" content="Project 3 report: direct MSE regression and conditional flow matching policies that predict eight-action chunks for PushT, trained on the CPU and compared on 30 paired final test resets.">
+<meta name="author" content="Daniel Jimenez">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <p class="label">Project 3</p>
-  <h1>Action Chunking with MSE Regression and Conditional Flow Matching</h1>
-  <p class="author">Daniel Jimenez</p>
-  <nav>
-    <a href="action_chunking_report.pdf">Open the PDF</a>
-    <a href="action_chunking_report.pdf" download>Download the PDF</a>
-    <a href="https://github.com/OkDaniel/project3-pusht/blob/main/notebooks/project3.ipynb">Executed notebook</a>
-    <a href="https://github.com/OkDaniel/project3-pusht">GitHub repository</a>
-  </nav>
-  <div class="viewer">
-    <object data="action_chunking_report.pdf" type="application/pdf" aria-label="Academic report PDF">
-      <div class="fallback">
-        <p>This browser cannot display the PDF here.</p>
-        <p><a href="action_chunking_report.pdf">Open the report PDF</a></p>
-      </div>
-    </object>
+<a class="skip-link" href="#report">Skip to report</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Project 3</p>
+    <h1>Action Chunking with MSE Regression and Conditional Flow Matching</h1>
+    <p class="byline"><strong>Daniel Jimenez</strong> · Project 3, Parts 1 and 2 · December 2026</p>
+    <ul class="links" aria-label="Project materials">
+      <li><a href="action_chunking_report.pdf">Academic report (PDF)</a></li>
+      <li><a href="https://github.com/OkDaniel/project3-pusht/blob/main/notebooks/project3.ipynb">Executed notebook</a></li>
+      <li><a href="https://github.com/OkDaniel/project3-pusht">GitHub repository</a></li>
+    </ul>
+    <ul class="key-results" aria-label="Key results">
+      <li><a class="value" href="#comparison">0.379454</a> <span class="label">MSE final mean episodic maximum reward, population SD 0.319211</span></li>
+      <li><a class="value" href="#comparison">0.277301</a> <span class="label">flow matching final mean episodic maximum reward, population SD 0.175553</span></li>
+      <li><a class="value" href="#comparison">0 / 30</a> <span class="label">successful final test episodes for each policy; all ended at 300 actions</span></li>
+      <li><a class="value" href="#comparison">19 vs 11</a> <span class="label">paired resets where MSE vs flow scored higher, no ties</span></li>
+    </ul>
+    <div class="rollouts screen-only">
+      <figure>
+        <video autoplay muted loop playsinline preload="auto" width="256" height="256" aria-label="MSE policy rollout on reset seed 1010. The pusher moves the gray T close to the green target pose, but the episode does not register as a success.">
+          <source src="rollouts/mse_seed_1010.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="tag">MSE · reset 1010</span> Strongest MSE episode. Maximum reward 0.996726, <b>not a success</b>; truncated at 300 actions.</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="auto" width="256" height="256" aria-label="Flow matching policy rollout on reset seed 1003. The T reaches partial overlap with the target and then moves toward the top boundary.">
+          <source src="rollouts/flow_seed_1003.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="tag">Flow matching · reset 1003</span> Strongest flow episode. Maximum reward 0.679541, <b>not a success</b>; truncated at 300 actions.</figcaption>
+      </figure>
+    </div>
+    <p class="rollouts-note screen-only">Same-seed reproductions of each policy's highest-reward final test episode, chosen after the complete test. Neither policy completed a successful final test episode. The weakest examples are in <a href="#rollouts">Section 5</a>.</p>
   </div>
-  <footer>Adapted from Berkeley CS 185/285 Spring 2026, Assignment 1. Source code, frozen models, and evidence are in the repository.</footer>
+</header>
+
+<div class="page">
+
+<nav class="toc" aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#introduction"><span class="num">1</span> Introduction</a></li>
+    <li><a href="#dataset"><span class="num">2</span> Dataset and preprocessing</a></li>
+    <li><a href="#mse"><span class="num">3</span> Part 1: Direct MSE regression</a></li>
+    <li><a href="#flow"><span class="num">4</span> Part 2: Conditional flow matching</a></li>
+    <li><a href="#comparison"><span class="num">5</span> Experimental comparison</a></li>
+    <li><a href="#discussion"><span class="num">6</span> Discussion</a></li>
+    <li><a href="#conclusion"><span class="num">7</span> Conclusion</a></li>
+    <li><a href="#references"><span class="num">8</span> References</a></li>
+  </ol>
+</nav>
+
+<main id="report" tabindex="-1">
+
+<section id="introduction">
+<h2><span class="num">1</span> Introduction</h2>
+<p>In this project, I trained two imitation-learning policies to control a pusher in PushT. The goal is to move a T-shaped object into a target pose. Imitation learning uses demonstrations as examples of what to do. I wanted to compare a policy that predicts actions directly with one that generates actions through conditional flow matching.</p>
+<p>Both policies use action chunking. Each time the policy is called, it produces eight target positions, and the simulator executes those actions in order before asking for another chunk. I used five state values and small neural networks, so this is a state-based experiment rather than a large vision-language-action model. The dataset loader, normalizer, and simulator setup come from the Berkeley starter <a href="#ref-1">[1</a>, <a href="#ref-2">2]</a>.</p>
+</section>
+
+<section id="dataset">
+<h2><span class="num">2</span> Dataset and preprocessing</h2>
+<p>An observation contains the pusher's <i>x</i> and <i>y</i> position, the T object's <i>x</i> and <i>y</i> position, and the object's angle. An action has two coordinates: the pusher's next target position in the workspace. It is a position command, not a force or a robot joint command. An action chunk therefore has shape (8, 2), or 16 numbers.</p>
+
+<div class="table-wrap">
+<table>
+<caption><b>Table 1. Complete-episode demonstration split.</b></caption>
+<thead><tr><th>Split</th><th class="num">Episodes</th><th class="num">Frames</th><th class="num">Valid chunks</th></tr></thead>
+<tbody>
+<tr><th>Training</th><td class="num">164</td><td class="num">20,719</td><td class="num">19,571</td></tr>
+<tr><th>Validation</th><td class="num">42</td><td class="num">4,931</td><td class="num">4,637</td></tr>
+<tr><th>Total</th><td class="num">206</td><td class="num">25,650</td><td class="num">24,208</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure class="small">
+  <img src="figures/expert_demonstration.png" width="1120" height="1040" loading="lazy" alt="Expert demonstration: the blue pusher trajectory, the gray movable T at its start, and the green target T pose.">
+  <figcaption><b>Figure 1.</b> An expert demonstration, including the pusher trajectory and the starting and target T configurations. Blue is the pusher, gray is the movable T, and green is the target.</figcaption>
+</figure>
+
+<p>I split the demonstrations by complete episode with seed 42, using approximately 80% for training and 20% for validation. Splitting overlapping windows randomly would let nearby examples from the same demonstration appear in both sets. I only kept windows with eight actions remaining inside one episode. Crossing a boundary would join actions from unrelated simulator resets.</p>
+<p>I fitted the observation and action mean and standard deviation on the 20,719 training frames, counting each frame once. Both policies share these statistics. Validation frames do not affect them. A typical minibatch contains observations with shape (128, 5) and action chunks with shape (128, 8, 2). Before a rollout, I normalize each observation. I then denormalize the predicted actions and clip each coordinate to the simulator's [0, 512] action range.</p>
+</section>
+
+<section id="mse">
+<h2><span class="num">3</span> Part 1: Direct MSE regression</h2>
+<p>The MSE policy is an MLP with three hidden layers of width 128 and ReLU activations. It maps five observation values to 16 normalized action coordinates, which are reshaped into eight actions. The model has 35,856 parameters. It uses a single network forward pass per chunk.</p>
+<math display="block"><mrow><msub><mi>ℒ</mi><mtext>MSE</mtext></msub><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mo>(</mo><mi>o</mi><mo>,</mo><mi>A</mi><mo>)</mo></mrow></msub><mrow><mo>[</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>K</mi></mrow></mfrac><msubsup><mrow><mo>‖</mo><msub><mi>f</mi><mi>θ</mi></msub><mo>(</mo><mi>o</mi><mo>)</mo><mo>−</mo><mi>A</mi><mo>‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup><mo>]</mo></mrow><mo>,</mo><mspace width="2em"/><mi>K</mi><mo>=</mo><mn>8</mn></mrow></math>
+<p>The squared differences are averaged over all 16 action coordinates and then over the minibatch. If similar observations have several valid action chunks, squared-error regression tends toward their conditional mean. This could average different ways of pushing, but it does not mean the MSE policy has to fail. Whether the average is useful depends on the task and the learned behavior.</p>
+<p>I trained both policies for 20,000 Adam updates with learning rate 0.0003, batch size 128, and training seed 42. Both processed 2,558,310 examples, including partial minibatches. Training used one CPU thread. Figure 2 shows their own training targets; the two loss scales should not be compared as policy-quality scores.</p>
+
+<figure>
+  <img src="figures/training_losses.png" width="1760" height="640" loading="lazy" alt="Two panels of training and held-out loss curves over 20,000 updates: MSE action-coordinate loss on the left and flow-matching velocity loss on the right.">
+  <figcaption><b>Figure 2.</b> Training and held-out demonstration losses over 20,000 updates. MSE predicts action coordinates; flow matching predicts velocities. Both panels use the same demonstration split.</figcaption>
+</figure>
+
+<p>MSE had the higher final simulator score in this experiment, although none of its final episodes succeeded. Its strongest example moved the T close to the target, while its weakest example never received positive reward. <a href="#comparison">Section 5</a> reports all 30 test conditions instead of judging the policy from one video.</p>
+</section>
+
+<section id="flow">
+<h2><span class="num">4</span> Part 2: Conditional flow matching</h2>
+<p>The flow policy learns how to turn random noise into an action chunk, conditioned on the current observation. This follows the flow-matching idea of learning a velocity field <a href="#ref-3">[3]</a>. During training, I independently draw Gaussian noise <i>ε</i> with shape (8, 2) and a flow time <i>τ</i> uniformly between zero and one for each example.</p>
+<math display="block"><mrow><mi>ε</mi><mo>∼</mo><mi mathvariant="script">N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><mi>τ</mi><mo>∼</mo><mi mathvariant="script">U</mi><mo>[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math>
+<math display="block"><mrow><msub><mi>A</mi><mi>τ</mi></msub><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>τ</mi><mo>)</mo><mi>ε</mi><mo>+</mo><mi>τ</mi><mi>A</mi><mo>,</mo><mspace width="2em"/><mi>u</mi><mo>=</mo><mi>A</mi><mo>−</mo><mi>ε</mi></mrow></math>
+<p>The interpolation is a weighted mix of the noise and the expert chunk. At time zero it is exactly noise, and at time one it is exactly the expert chunk. The target <i>u</i> is the change from noise to the expert actions. A numerical check confirms both endpoints and a velocity-target shape of (4, 8, 2) for a four-example batch.</p>
+<p>The velocity network concatenates five observation values, 16 noisy action coordinates, and one time value, giving 22 inputs. Three width-128 ReLU layers produce 16 velocity coordinates. This model has 38,032 parameters. It receives the noisy chunk and the observation, but the clean expert chunk is not an extra input at sampling time.</p>
+<math display="block"><mrow><msub><mi>ℒ</mi><mtext>FM</mtext></msub><mo>=</mo><msub><mi mathvariant="double-struck">E</mi><mrow><mi>o</mi><mo>,</mo><mi>A</mi><mo>,</mo><mi>ε</mi><mo>,</mo><mi>τ</mi></mrow></msub><mrow><mo>[</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>K</mi></mrow></mfrac><msubsup><mrow><mo>‖</mo><msub><mi>v</mi><mi>θ</mi></msub><mo>(</mo><mi>o</mi><mo>,</mo><msub><mi>A</mi><mi>τ</mi></msub><mo>,</mo><mi>τ</mi><mo>)</mo><mo>−</mo><mo>(</mo><mi>A</mi><mo>−</mo><mi>ε</mi><mo>)</mo><mo>‖</mo></mrow><mi>F</mi><mn>2</mn></msubsup><mo>]</mo></mrow></mrow></math>
+<p>This loss averages squared velocity errors. I used the same optimizer, learning rate, batch size, and update budget as MSE. The right panel of Figure 2 shows the flow losses. A lower raw flow loss cannot be interpreted as a lower action-coordinate error because the targets are different.</p>
+<math display="block"><mrow><msub><mi>Z</mi><mn>0</mn></msub><mo>∼</mo><mi mathvariant="script">N</mi><mo>(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><msub><mi>Z</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>+</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><msub><mi>v</mi><mi>θ</mi></msub><mo>(</mo><mi>o</mi><mo>,</mo><msub><mi>Z</mi><mi>n</mi></msub><mo>,</mo><mi>n</mi><mo>/</mo><mi>N</mi><mo>)</mo><mo>,</mo><mspace width="2em"/><mi>N</mi><mo>=</mo><mn>10</mn></mrow></math>
+<p>At each policy query, I start from fresh noise and take ten forward Euler steps. Each step adds one tenth of the predicted velocity, and the observation stays fixed during this calculation. The final <i>Z</i> is denormalized and clipped before execution. The ten integration steps are network sampling steps; the eight chunk actions are physical simulator commands. They are different quantities.</p>
+
+<figure class="medium">
+  <img src="figures/flow_sampled_chunks.png" width="1280" height="960" loading="lazy" alt="Three flow-generated eight-action chunks from one held-out observation, plotted with the expert chunk and the MSE prediction for reference.">
+  <figcaption><b>Figure 3.</b> Three flow-generated chunks from one common held-out demonstration observation, with expert and MSE references. Different noise produces different outputs; this alone does not show that every chunk is useful.</figcaption>
+</figure>
+</section>
+
+<section id="comparison">
+<h2><span class="num">5</span> Experimental comparison</h2>
+<p>I kept the demonstration split, normalization, chunk size, hidden layers, optimizer, update count, and training seed matched. The policies differ in their targets and sampling method. Held-out imitation loss was checked every 500 updates, and simulator validation was performed every 2,000 updates on reset seeds 0–49. Flow validation loss used a fixed noise seed of 1729.</p>
+<p>Checkpoint selection used the highest validation mean episodic maximum reward. Ties were resolved by lower corresponding imitation loss and then the earlier update. MSE selected update 14,000; flow selected update 16,000. A predetermined extension rule was not triggered, so both training budgets stayed at 20,000 updates. The selected weights and shared normalizer were frozen before final testing.</p>
+
+<figure>
+  <img src="figures/validation_curves.png" width="1760" height="640" loading="lazy" alt="Validation mean episodic maximum reward and success rate for both policies every 2,000 updates on reset seeds 0 to 49, with stars marking the selected checkpoints.">
+  <figcaption><b>Figure 4.</b> Simulator validation score and success rate on reset seeds 0–49. Stars identify the selected checkpoints. These curves were used for selection and are not final-test measurements.</figcaption>
+</figure>
+
+<p>The final test used the same 30 reset conditions, seeds 1000–1029, for both frozen policies. The policy RNG seed was 42 plus the reset seed. Each episode kept the native 300-action limit, and all 30 paired conditions were retained. Rendering and video encoding were disabled during timed evaluation. After each chunk, the policy receives a new observation; either termination or truncation stops action execution immediately.</p>
+<math display="block"><mrow><msub><mi>R</mi><mi>e</mi></msub><mo>=</mo><munder><mo movablelimits="false">max</mo><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><msub><mi>T</mi><mi>e</mi></msub></mrow></munder><msub><mi>r</mi><mrow><mi>e</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>,</mo><mspace width="2em"/><mtext>Score</mtext><mo>=</mo><mfrac><mn>1</mn><mn>30</mn></mfrac><munderover><mo>∑</mo><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><mn>30</mn></munderover><msub><mi>R</mi><mi>e</mi></msub></mrow></math>
+<p>The score averages the maximum reward reached in each episode. It is not cumulative reward or final-step reward. I report simulator success separately using its success flag. The standard deviation below is the population standard deviation across the 30 reset conditions; it is not a confidence interval.</p>
+
+<div class="table-wrap">
+<table>
+<caption><b>Table 2. Final test results</b> on reset seeds 1000–1029 (30 paired episodes per policy).</caption>
+<thead><tr><th>Policy</th><th class="num">Final mean score</th><th class="num">Population SD</th><th class="num">Successes</th><th class="num">Mean actions</th></tr></thead>
+<tbody>
+<tr><th>MSE</th><td class="num">0.379454</td><td class="num">0.319211</td><td class="num">0/30 (0%)</td><td class="num">300</td></tr>
+<tr><th>Flow matching</th><td class="num">0.277301</td><td class="num">0.175553</td><td class="num">0/30 (0%)</td><td class="num">300</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>MSE's mean score was higher by 0.102153. On the paired resets, MSE scored higher in 19 conditions and flow scored higher in 11, with no ties. Both policies had zero successful episodes, and all episodes ended by truncation at 300 actions. These results do not establish statistical significance.</p>
+
+<figure>
+  <img src="figures/final_test_comparison.png" width="1870" height="731" loading="lazy" alt="Bar charts of final mean episodic maximum reward with population standard deviation error bars, and of success rate, which is zero for both policies.">
+  <figcaption><b>Figure 5.</b> Final held-out mean episodic maximum reward, with population standard deviation, and success rate. Error bars describe variation across reset conditions, not confidence intervals. Each bar uses all 30 episodes.</figcaption>
+</figure>
+
+<p>The MSE policy had a higher mean score and more variation across reset conditions. Flow matching had a lower mean score and lower standard deviation, but neither policy was a reliable task solver. The zero success counts are important because a reasonable overlap reward does not guarantee completion.</p>
+
+<figure>
+  <img src="figures/final_test_per_seed.png" width="1870" height="1139" loading="lazy" alt="Per-reset final rewards for both policies on seeds 1000 to 1029, with a lower panel showing MSE reward minus flow reward for each reset.">
+  <figcaption><b>Figure 6.</b> The two policies on the same 30 final reset conditions. The lower panel subtracts flow reward from MSE reward. Positive values favor MSE; negative values favor flow.</figcaption>
+</figure>
+
+<p>The paired comparison shows that the ranking depends on the reset condition. Flow did better in some episodes, even though its overall mean was lower. I did not discard failures or choose a favorable subset. Final test results were not used to change the models, integration steps, seed map, or training budget.</p>
+<p>After the complete test, I selected each policy's strongest and weakest episode. All four recordings reproduced the original rewards and outcomes using the frozen models and original seeds. They are visual reproductions, not new independent trials.</p>
+
+<h3 id="rollouts">Rollout behavior</h3>
+
+<div class="rollouts screen-only">
+  <figure>
+    <video controls muted loop playsinline preload="metadata" width="256" height="256" aria-label="MSE policy rollout on reset seed 1001. The T moves toward the upper area and the policy never receives positive reward.">
+      <source src="rollouts/mse_seed_1001.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="tag">MSE · reset 1001</span> Weakest MSE episode. Maximum reward 0.000000, not a success; truncated at 300 actions.</figcaption>
+  </figure>
+  <figure>
+    <video controls muted loop playsinline preload="metadata" width="256" height="256" aria-label="Flow matching policy rollout on reset seed 1007. The T moves away from the target without positive overlap.">
+      <source src="rollouts/flow_seed_1007.mp4" type="video/mp4">
+    </video>
+    <figcaption><span class="tag">Flow matching · reset 1007</span> Weakest flow episode. Maximum reward 0.000000, not a success; truncated at 300 actions.</figcaption>
+  </figure>
+</div>
+<p class="rollouts-note screen-only">The strongest episodes (MSE reset 1010 and flow reset 1003) play at the top of the page.</p>
+
+<figure class="medium">
+  <img src="figures/final_test_rollout_frames.png" width="1350" height="1800" loading="lazy" alt="Grid of frames from the four selected same-seed reproductions; each row shows the start, middle and end of one episode.">
+  <figcaption><b>Figure 7.</b> Frames from the four selected same-seed reproductions. Each row shows the start, middle, and end. The examples were selected from the completed test records, not used for checkpoint selection.</figcaption>
+</figure>
+
+<p>The strongest MSE episode, reset 1010, reached maximum reward 0.996726 and moved the T close to the target, but its simulator success flag remained false. Its weakest example, reset 1001, had reward zero and did not recover after moving the T toward the upper area.</p>
+<p>The strongest flow example, reset 1003, reached 0.679541. It achieved partial overlap before the T moved toward the top boundary. The weakest flow example, reset 1007, had reward zero and moved the T away without positive overlap. These are observations from four videos, so they do not prove a general cause of failure.</p>
+</section>
+
+<section id="discussion">
+<h2><span class="num">6</span> Discussion</h2>
+
+<div class="table-wrap">
+<table>
+<caption><b>Table 3. Measured CPU cost</b> (one thread, single local measurements).</caption>
+<thead><tr><th>Measured CPU cost</th><th class="num">MSE</th><th class="num">Flow matching</th></tr></thead>
+<tbody>
+<tr><th>20,000 training updates</th><td class="num">40.291 s</td><td class="num">57.414 s</td></tr>
+<tr><th>Training process, including validation</th><td class="num">91.174 s</td><td class="num">143.125 s</td></tr>
+<tr><th>Sampling per chunk query</th><td class="num">0.118 ms</td><td class="num">0.876 ms</td></tr>
+<tr><th>Mean final episode action loop</th><td class="num">0.1297 s</td><td class="num">0.1566 s</td></tr>
+<tr><th>All 30 unrecorded final episodes</th><td class="num">4.007 s</td><td class="num">4.738 s</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Flow uses ten velocity-network calls per chunk; MSE uses one. These are single local CPU measurements. Update time covers data retrieval and optimization; process time includes validation, setup, saving, and startup. Episode-loop time excludes reset. The 30-episode total includes setup and reset but excludes recording and file writing.</p>
+
+<figure>
+  <img src="figures/training_and_final_runtime.png" width="1700" height="680" loading="lazy" alt="Bar charts of measured one-thread CPU runtime: 40.29 s vs 57.41 s for 20,000 training updates, and 4.01 s vs 4.74 s for the 30 final episodes, MSE vs flow matching.">
+  <figcaption><b>Figure 8.</b> Measured one-thread CPU runtime for the 20,000 training updates and the 30 unrecorded final episodes; the same values appear in Table 3.</figcaption>
+</figure>
+
+<p>MSE achieved higher mean reward here, but the experiment does not establish why. Possible explanations include model fit, open-loop errors, and flow sampling variability. I did not isolate these factors, so none is a proven cause or evidence that more training would fix the results.</p>
+<p>Imitation loss checks predictions at demonstration observations. Simulator reward measures what happens when the policy controls the next state. A small error can matter if it changes a later contact with the T, and the policy may reach unfamiliar states. The two losses also have different targets, so their raw values cannot rank simulator performance.</p>
+<p>Different flow outputs do not prove useful actions, specific learned modes, or better completion. High reward also differs from success. Episode-maximum reward keeps credit for good overlap even if the final pose becomes worse. The MSE example near reward one still did not meet the separate simulator success condition.</p>
+<p class="note"><strong>Limitations.</strong> The main limitations are one training seed, one small architecture, one demonstration split, and one fixed flow-noise map. Thirty resets show variation within this protocol, not across independently trained policies. I cannot claim statistical significance or universal superiority. Neither policy succeeded in the final test.</p>
+</section>
+
+<section id="conclusion">
+<h2><span class="num">7</span> Conclusion</h2>
+<p>I implemented two ways to generate eight-action chunks. MSE was simpler and faster, and it achieved the higher mean score here. Flow matching generated different chunks from fresh noise, but that diversity did not produce better final results. I learned why complete simulator evaluation matters and why success, imitation loss, and reward need to be reported separately.</p>
+</section>
+
+<section id="references">
+<h2><span class="num">8</span> References</h2>
+<ol class="refs">
+  <li id="ref-1">Berkeley CS 185/285. <i>Assignment 1: Imitation Learning.</i> Deep Reinforcement Learning, Decision Making, and Control, Spring 2026, pp. 1–4.</li>
+  <li id="ref-2">berkeleydeeprlcourse. <i>homework_spring2026, hw1.</i> 2026. Commit <code>59e40fc035374fd9b29195a4c3bef02690b515b5</code>. <a href="https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/main/hw1">github.com/berkeleydeeprlcourse/homework_spring2026/tree/main/hw1</a>. MIT license. I retained <code>data.py</code> and adapted policies, splitting, training, logging, and evaluation.</li>
+  <li id="ref-3">Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. <i>Flow Matching for Generative Modeling.</i> International Conference on Learning Representations (ICLR), 2023.</li>
+</ol>
+</section>
+
 </main>
+</div>
+
+<footer>
+  <div class="inner">
+    <p>Daniel Jimenez · Project 3. The dataset loader, normalizer, and simulator setup are adapted from the Berkeley CS 185/285 Spring 2026 Assignment 1 starter code (MIT license; notice in <a href="https://github.com/OkDaniel/project3-pusht/blob/main/LICENSE.berkeley">LICENSE.berkeley</a>). Code, frozen models, training logs, and all final episode records are in the <a href="https://github.com/OkDaniel/project3-pusht">GitHub repository</a>. <a href="action_chunking_report.pdf">Download the PDF report</a>.</p>
+  </div>
+</footer>
 </body>
 </html>
