@@ -1,0 +1,175 @@
+{
+  "models": {
+    "mse": {
+      "recording": {
+        "score_mean": 0.4983630875840391,
+        "score_std": 0.4983630875840391,
+        "std_convention": "population (ddof=0)",
+        "success_rate": 0.0,
+        "runtime_seconds": 5.223331370998494,
+        "policy_seed_base": 42,
+        "flow_num_steps": 10,
+        "episodes": [
+          {
+            "reset_seed": 1010,
+            "policy_seed": 1052,
+            "max_reward": 0.9967261751680782,
+            "success": false,
+            "length": 300,
+            "terminated": false,
+            "truncated": true,
+            "policy_calls": 38,
+            "sampling_seconds": 0.012300003010750515,
+            "runtime_seconds": 2.5852517319981416,
+            "clipped_coordinate_fraction": 0.0,
+            "recorded": true
+          },
+          {
+            "reset_seed": 1001,
+            "policy_seed": 1043,
+            "max_reward": 0.0,
+            "success": false,
+            "length": 300,
+            "terminated": false,
+            "truncated": true,
+            "policy_calls": 38,
+            "sampling_seconds": 0.011824992983747507,
+            "runtime_seconds": 2.4129076649987837,
+            "clipped_coordinate_fraction": 0.0,
+            "recorded": true
+          }
+        ]
+      },
+      "comparison": {
+        "reward_absolute_tolerance": 1e-12,
+        "max_episode_reward_absolute_difference": 0.0,
+        "mean_score_absolute_difference": 0.0,
+        "discrete_outcomes_exactly_reproduced": true
+      },
+      "media": [
+        {
+          "role": "strongest",
+          "reset_seed": 1010,
+          "policy_seed": 1052,
+          "mp4_path": "artifacts/final_evaluation/recordings/mse/seed_1010.mp4",
+          "gif_path": "artifacts/final_evaluation/recordings/mse/seed_1010.gif",
+          "mp4_decoded_frames": 301,
+          "gif_frames_before_identical_frame_optimization": 151,
+          "gif_preview_size": [
+            192,
+            192
+          ],
+          "gif_nominal_fps": 5,
+          "mp4_bytes": 61921,
+          "gif_bytes": 385621
+        },
+        {
+          "role": "weakest",
+          "reset_seed": 1001,
+          "policy_seed": 1043,
+          "mp4_path": "artifacts/final_evaluation/recordings/mse/seed_1001.mp4",
+          "gif_path": "artifacts/final_evaluation/recordings/mse/seed_1001.gif",
+          "mp4_decoded_frames": 301,
+          "gif_frames_before_identical_frame_optimization": 151,
+          "gif_preview_size": [
+            192,
+            192
+          ],
+          "gif_nominal_fps": 5,
+          "mp4_bytes": 61814,
+          "gif_bytes": 443492
+        }
+      ],
+      "checkpoint_sha256": "b5cf2d12014817dc2d8e43f1c23e91bfd94ed4dc3b206eabb6b1023ce8dd0a5c",
+      "interpretation": "same-seed visualization reproductions; not additional independent trials"
+    },
+    "flow": {
+      "recording": {
+        "score_mean": 0.339770564358273,
+        "score_std": 0.339770564358273,
+        "std_convention": "population (ddof=0)",
+        "success_rate": 0.0,
+        "runtime_seconds": 4.3281081469976925,
+        "policy_seed_base": 42,
+        "flow_num_steps": 10,
+        "episodes": [
+          {
+            "reset_seed": 1003,
+            "policy_seed": 1045,
+            "max_reward": 0.679541128716546,
+            "success": false,
+            "length": 300,
+            "terminated": false,
+            "truncated": true,
+            "policy_calls": 38,
+            "sampling_seconds": 0.04901689998951042,
+            "runtime_seconds": 2.0979076660005376,
+            "clipped_coordinate_fraction": 0.06743421052631579,
+            "recorded": true
+          },
+          {
+            "reset_seed": 1007,
+            "policy_seed": 1049,
+            "max_reward": 0.0,
+            "success": false,
+            "length": 300,
+            "terminated": false,
+            "truncated": true,
+            "policy_calls": 38,
+            "sampling_seconds": 0.0547300170037488,
+            "runtime_seconds": 2.1102395369998703,
+            "clipped_coordinate_fraction": 0.018092105263157895,
+            "recorded": true
+          }
+        ]
+      },
+      "comparison": {
+        "reward_absolute_tolerance": 1e-12,
+        "max_episode_reward_absolute_difference": 0.0,
+        "mean_score_absolute_difference": 0.0,
+        "discrete_outcomes_exactly_reproduced": true
+      },
+      "media": [
+        {
+          "role": "strongest",
+          "reset_seed": 1003,
+          "policy_seed": 1045,
+          "mp4_path": "artifacts/final_evaluation/recordings/flow/seed_1003.mp4",
+          "gif_path": "artifacts/final_evaluation/recordings/flow/seed_1003.gif",
+          "mp4_decoded_frames": 301,
+          "gif_frames_before_identical_frame_optimization": 151,
+          "gif_preview_size": [
+            192,
+            192
+          ],
+          "gif_nominal_fps": 5,
+          "mp4_bytes": 77988,
+          "gif_bytes": 419643
+        },
+        {
+          "role": "weakest",
+          "reset_seed": 1007,
+          "policy_seed": 1049,
+          "mp4_path": "artifacts/final_evaluation/recordings/flow/seed_1007.mp4",
+          "gif_path": "artifacts/final_evaluation/recordings/flow/seed_1007.gif",
+          "mp4_decoded_frames": 301,
+          "gif_frames_before_identical_frame_optimization": 151,
+          "gif_preview_size": [
+            192,
+            192
+          ],
+          "gif_nominal_fps": 5,
+          "mp4_bytes": 83866,
+          "gif_bytes": 460779
+        }
+      ],
+      "checkpoint_sha256": "345c46ac7853362477fb06829bc60c44d7d83df8ef16aace3e6ec67ff8c388dd",
+      "interpretation": "same-seed visualization reproductions; not additional independent trials"
+    }
+  },
+  "all_recorded_outcomes_reproduce_numerical_test": true,
+  "reward_absolute_tolerance": 1e-12,
+  "recording_runtime_separate_from_test": true,
+  "frozen_hashes_unchanged": true,
+  "numerical_test_not_repeated": true
+}

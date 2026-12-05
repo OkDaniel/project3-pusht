@@ -1,0 +1,21 @@
+{
+  "policy_type": "flow",
+  "num_steps": 20000,
+  "examples_seen": 2558310,
+  "epoch_fraction": 130.71943181237546,
+  "parameter_count": 38032,
+  "best_val_loss_step": 20000,
+  "best_validation_loss": 0.29927463714151464,
+  "selected_step": 16000,
+  "selected_score_mean": 0.295764025219663,
+  "simulator_checkpoint_count": 10,
+  "initial_validation_loss": 2.0826103252816464,
+  "last_validation_loss": 0.29927463714151464,
+  "training_seconds": 57.41358820617097,
+  "validation_seconds": 2.401405003005493,
+  "evaluation_seconds": 79.8802332119958,
+  "total_seconds": 140.92249364200325,
+  "selection_rule": "highest validation mean episode-maximum reward; then lowest imitation loss; then earliest step",
+  "simulator_selection": true,
+  "final_test_evaluated": false
+}

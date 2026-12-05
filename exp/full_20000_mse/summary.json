@@ -1,0 +1,21 @@
+{
+  "policy_type": "mse",
+  "num_steps": 20000,
+  "examples_seen": 2558310,
+  "epoch_fraction": 130.71943181237546,
+  "parameter_count": 35856,
+  "best_val_loss_step": 13500,
+  "best_validation_loss": 0.09724716803009574,
+  "selected_step": 14000,
+  "selected_score_mean": 0.3979300090578706,
+  "simulator_checkpoint_count": 10,
+  "initial_validation_loss": 1.0982349080619869,
+  "last_validation_loss": 0.1023606349631151,
+  "training_seconds": 40.29056257470074,
+  "validation_seconds": 1.6632395920132694,
+  "evaluation_seconds": 46.77655556101308,
+  "total_seconds": 89.51159065200045,
+  "selection_rule": "highest validation mean episode-maximum reward; then lowest imitation loss; then earliest step",
+  "simulator_selection": true,
+  "final_test_evaluated": false
+}

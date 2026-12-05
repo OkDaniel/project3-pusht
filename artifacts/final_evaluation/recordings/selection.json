@@ -1,0 +1,79 @@
+{
+  "selected_only_after_complete_numerical_test": true,
+  "rule": "earliest-seed success if available, otherwise highest max reward (higher seed on tie); then lowest-reward failure (lower seed on tie); if all successful use weakest/slowest distinct episode",
+  "examples": {
+    "mse": [
+      {
+        "role": "strongest",
+        "episode": {
+          "reset_seed": 1010,
+          "policy_seed": 1052,
+          "max_reward": 0.9967261751680782,
+          "success": false,
+          "length": 300,
+          "terminated": false,
+          "truncated": true,
+          "policy_calls": 38,
+          "sampling_seconds": 0.00440706299195881,
+          "runtime_seconds": 0.13707113700002083,
+          "clipped_coordinate_fraction": 0.0,
+          "recorded": false
+        }
+      },
+      {
+        "role": "weakest",
+        "episode": {
+          "reset_seed": 1001,
+          "policy_seed": 1043,
+          "max_reward": 0.0,
+          "success": false,
+          "length": 300,
+          "terminated": false,
+          "truncated": true,
+          "policy_calls": 38,
+          "sampling_seconds": 0.003928707992599811,
+          "runtime_seconds": 0.10078339699975913,
+          "clipped_coordinate_fraction": 0.0,
+          "recorded": false
+        }
+      }
+    ],
+    "flow": [
+      {
+        "role": "strongest",
+        "episode": {
+          "reset_seed": 1003,
+          "policy_seed": 1045,
+          "max_reward": 0.679541128716546,
+          "success": false,
+          "length": 300,
+          "terminated": false,
+          "truncated": true,
+          "policy_calls": 38,
+          "sampling_seconds": 0.0331032430040068,
+          "runtime_seconds": 0.17005573899950832,
+          "clipped_coordinate_fraction": 0.06743421052631579,
+          "recorded": false
+        }
+      },
+      {
+        "role": "weakest",
+        "episode": {
+          "reset_seed": 1007,
+          "policy_seed": 1049,
+          "max_reward": 0.0,
+          "success": false,
+          "length": 300,
+          "terminated": false,
+          "truncated": true,
+          "policy_calls": 38,
+          "sampling_seconds": 0.03292838600827963,
+          "runtime_seconds": 0.15150957700097933,
+          "clipped_coordinate_fraction": 0.018092105263157895,
+          "recorded": false
+        }
+      }
+    ]
+  },
+  "independent_test_trials": false
+}

@@ -1,0 +1,21 @@
+{
+  "policy": "flow",
+  "checkpoint_path": "frozen_models/flow/selected.pt",
+  "checkpoint_sha256": "345c46ac7853362477fb06829bc60c44d7d83df8ef16aace3e6ec67ff8c388dd",
+  "evaluation_runtime_seconds": 0.1477930689979985,
+  "episode": {
+    "reset_seed": 1012,
+    "policy_seed": 1054,
+    "max_reward": 0.0278248663133396,
+    "success": false,
+    "length": 300,
+    "terminated": false,
+    "truncated": true,
+    "policy_calls": 38,
+    "sampling_seconds": 0.03292171000430244,
+    "runtime_seconds": 0.14668783000161056,
+    "clipped_coordinate_fraction": 0.02138157894736842,
+    "recorded": false
+  },
+  "committed_at_utc": "2026-12-05T00:14:24.139281+00:00"
+}

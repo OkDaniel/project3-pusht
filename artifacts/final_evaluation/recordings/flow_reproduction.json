@@ -1,0 +1,83 @@
+{
+  "recording": {
+    "score_mean": 0.339770564358273,
+    "score_std": 0.339770564358273,
+    "std_convention": "population (ddof=0)",
+    "success_rate": 0.0,
+    "runtime_seconds": 4.3281081469976925,
+    "policy_seed_base": 42,
+    "flow_num_steps": 10,
+    "episodes": [
+      {
+        "reset_seed": 1003,
+        "policy_seed": 1045,
+        "max_reward": 0.679541128716546,
+        "success": false,
+        "length": 300,
+        "terminated": false,
+        "truncated": true,
+        "policy_calls": 38,
+        "sampling_seconds": 0.04901689998951042,
+        "runtime_seconds": 2.0979076660005376,
+        "clipped_coordinate_fraction": 0.06743421052631579,
+        "recorded": true
+      },
+      {
+        "reset_seed": 1007,
+        "policy_seed": 1049,
+        "max_reward": 0.0,
+        "success": false,
+        "length": 300,
+        "terminated": false,
+        "truncated": true,
+        "policy_calls": 38,
+        "sampling_seconds": 0.0547300170037488,
+        "runtime_seconds": 2.1102395369998703,
+        "clipped_coordinate_fraction": 0.018092105263157895,
+        "recorded": true
+      }
+    ]
+  },
+  "comparison": {
+    "reward_absolute_tolerance": 1e-12,
+    "max_episode_reward_absolute_difference": 0.0,
+    "mean_score_absolute_difference": 0.0,
+    "discrete_outcomes_exactly_reproduced": true
+  },
+  "media": [
+    {
+      "role": "strongest",
+      "reset_seed": 1003,
+      "policy_seed": 1045,
+      "mp4_path": "artifacts/final_evaluation/recordings/flow/seed_1003.mp4",
+      "gif_path": "artifacts/final_evaluation/recordings/flow/seed_1003.gif",
+      "mp4_decoded_frames": 301,
+      "gif_frames_before_identical_frame_optimization": 151,
+      "gif_preview_size": [
+        192,
+        192
+      ],
+      "gif_nominal_fps": 5,
+      "mp4_bytes": 77988,
+      "gif_bytes": 419643
+    },
+    {
+      "role": "weakest",
+      "reset_seed": 1007,
+      "policy_seed": 1049,
+      "mp4_path": "artifacts/final_evaluation/recordings/flow/seed_1007.mp4",
+      "gif_path": "artifacts/final_evaluation/recordings/flow/seed_1007.gif",
+      "mp4_decoded_frames": 301,
+      "gif_frames_before_identical_frame_optimization": 151,
+      "gif_preview_size": [
+        192,
+        192
+      ],
+      "gif_nominal_fps": 5,
+      "mp4_bytes": 83866,
+      "gif_bytes": 460779
+    }
+  ],
+  "checkpoint_sha256": "345c46ac7853362477fb06829bc60c44d7d83df8ef16aace3e6ec67ff8c388dd",
+  "interpretation": "same-seed visualization reproductions; not additional independent trials"
+}

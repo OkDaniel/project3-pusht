@@ -1,0 +1,21 @@
+{
+  "policy": "mse",
+  "checkpoint_path": "frozen_models/mse/selected.pt",
+  "checkpoint_sha256": "b5cf2d12014817dc2d8e43f1c23e91bfd94ed4dc3b206eabb6b1023ce8dd0a5c",
+  "evaluation_runtime_seconds": 0.14030748899676837,
+  "episode": {
+    "reset_seed": 1014,
+    "policy_seed": 1056,
+    "max_reward": 0.951599086363206,
+    "success": false,
+    "length": 300,
+    "terminated": false,
+    "truncated": true,
+    "policy_calls": 38,
+    "sampling_seconds": 0.004504586999246385,
+    "runtime_seconds": 0.13897636900219368,
+    "clipped_coordinate_fraction": 0.0,
+    "recorded": false
+  },
+  "committed_at_utc": "2026-12-05T00:14:19.955146+00:00"
+}

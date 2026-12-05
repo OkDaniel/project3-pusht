@@ -1,0 +1,35 @@
+{
+  "copied_figures": {
+    "expert_demonstration.png": {
+      "source": "artifacts/demonstration.png",
+      "sha256": "fc2a8f5cd76655c1b265af9928273e7e3d9dd9a3b3e457487c62441c9c8d2213"
+    },
+    "training_losses.png": {
+      "source": "artifacts/full_training/full_20000_losses.png",
+      "sha256": "79649c1f8f69ddd9ae76dbd9d27a1904b15cf9ff400c41624f7db40c330c8db3"
+    },
+    "validation_curves.png": {
+      "source": "artifacts/full_training/full_20000_validation.png",
+      "sha256": "f7a1f074821661db17055e1f69f61ca7669648b691a531ad77ae7b7f55e21165"
+    },
+    "flow_sampled_chunks.png": {
+      "source": "artifacts/full_training/selected_sampled_chunks.png",
+      "sha256": "6e03d2b3aa2e767b9f4a3ea46c41d4eb46c385334ff0536fa21d1dcb92860e4b"
+    }
+  },
+  "figures": {
+    "artifacts/final_evaluation/figures/expert_demonstration.png": "fc2a8f5cd76655c1b265af9928273e7e3d9dd9a3b3e457487c62441c9c8d2213",
+    "artifacts/final_evaluation/figures/final_test_comparison.png": "285d5b9135f8dd535d37171a1aeea4658fa80a3d4257d30e668fcfed2949a43e",
+    "artifacts/final_evaluation/figures/final_test_per_seed.png": "9bdd7926b4c8f432381f35e703dd17c85842562db83223e82c942a282e821a69",
+    "artifacts/final_evaluation/figures/final_test_rollout_frames.png": "1ff4bc88aff93b1ab889ddf07ea4c590d7b33961ec9fd2fabd64ab9ae8317e6a",
+    "artifacts/final_evaluation/figures/flow_sampled_chunks.png": "6e03d2b3aa2e767b9f4a3ea46c41d4eb46c385334ff0536fa21d1dcb92860e4b",
+    "artifacts/final_evaluation/figures/training_and_final_runtime.png": "798fec7d9a0bd34cc86f829630dee0d455cd966a20a72f0312b7974e27161a48",
+    "artifacts/final_evaluation/figures/training_losses.png": "79649c1f8f69ddd9ae76dbd9d27a1904b15cf9ff400c41624f7db40c330c8db3",
+    "artifacts/final_evaluation/figures/validation_curves.png": "f7a1f074821661db17055e1f69f61ca7669648b691a531ad77ae7b7f55e21165"
+  },
+  "test_results_source": "artifacts/final_evaluation/test",
+  "validation_and_test_labeled_separately": true,
+  "no_simulator_evaluation_or_training_in_figure_generation": true,
+  "all_30_conditions_shown": true,
+  "error_bars_are_population_sd_not_confidence_intervals": true
+}

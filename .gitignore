@@ -1,0 +1,49 @@
+# Python caches and build output
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments and dependency caches
+.venv/
+venv/
+.uv-cache/
+
+# Downloaded datasets and new local training runs
+data/
+exp/*
+!exp/full_20000_mse/
+!exp/full_20000_flow/
+!exp/mse/
+!exp/flow/
+
+# Temporary files
+tmp/
+*.tmp
+*.log
+*.swp
+.DS_Store
+
+# Editor configuration
+.vscode/
+.idea/
+
+# Credentials and local environment
+.env
+.env.*
+*.pem
+*.key
+.aws/
+credentials*
+
+# Local development and assignment materials
+Assignment_Materials/
+submission/
+.agents/
+.codex/
+.claude/

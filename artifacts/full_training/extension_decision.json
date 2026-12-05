@@ -1,0 +1,10 @@
+{
+  "initial_selected_steps": {
+    "mse": 14000,
+    "flow": 16000
+  },
+  "extension_triggered": false,
+  "rule": "either 20,000-update run selected at 18,000 or 20,000",
+  "final_matched_budget": 20000,
+  "decision_uses_validation_only": true
+}

@@ -1,0 +1,15 @@
+{
+  "src/hw1_imitation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/hw1_imitation/data.py": "b488a84d5392acd20f26bd7a8ed2e518f947f0895c1f35c9e4674b2a1700e260",
+  "src/hw1_imitation/evaluation.py": "4b1b267158601c35631e4e9c20eebb9d1ebe49474ee4033db74509d4ccef696f",
+  "src/hw1_imitation/model.py": "b44b1afabcd0506326df1f50073fea2409073bec02a389cac336049be002b74b",
+  "src/hw1_imitation/protocol.py": "f7933539b0aabd05ff5573a47876e21b1e759e0e7b9d139c52f07f94484a054d",
+  "src/hw1_imitation/reproducibility.py": "89eecb9e1724d20970c33393b22187f433cd4157ab402279d9fc0d2a69c89b20",
+  "src/hw1_imitation/selection.py": "1b618e2325a537de52744f52ef7448bbb97af63d70dec32c62f5b464967d32ba",
+  "src/hw1_imitation/train.py": "7b4bbd265e473d3d9bf02cbed4e9087edb53f689799cef9bd18beb4a1c4ee50a",
+  "pyproject.toml": "8a8a88a5bcf78f4c5dbc2a8112e6ec62548fb5bff651fdf600e329815ffb61d3",
+  "uv.lock": "a1d54435e01625c2fe317c3b6bcc51d69d867c0544a5da4cafad05b21274059e",
+  ".python-version": "845c494b4a7e1a741db19fd42eda239d3ee03b65f08276008943349a3055c9cc",
+  "scripts/run_full_training.py": "5f48fa68222003303e48e1540729523d326e4b58f3858b9581c35634d0a25b2e",
+  "scripts/verify_full_runs.py": "1e64c1cca3b4174bd33754b058620ed1eca9bce5a11b07050397d29def7ececb"
+}

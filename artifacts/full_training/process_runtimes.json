@@ -1,0 +1,14 @@
+{
+  "runs": [
+    {
+      "policy": "mse",
+      "budget": 20000,
+      "process_runtime_seconds": 91.17392044200096
+    },
+    {
+      "policy": "flow",
+      "budget": 20000,
+      "process_runtime_seconds": 143.12458881099883
+    }
+  ]
+}
